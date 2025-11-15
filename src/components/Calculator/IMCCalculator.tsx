@@ -64,15 +64,17 @@ export function IMCCalculator({ initialData, onCalculate }: IMCCalculatorProps) 
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-6 space-y-6">
-      <div className="flex items-center gap-3 mb-6">
-        <Zap className="text-blue-600" size={28} />
-        <h2 className="text-2xl font-bold text-gray-900">Calculadora de Métricas</h2>
+    <div className="card space-y-6">
+      <div className="flex items-center gap-3 mb-2">
+        <div className="p-2.5 rounded-xl bg-gradient-to-br from-brand-600 to-brand-700 text-white shadow-md">
+          <Zap size={20} />
+        </div>
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Calculadora de Métricas</h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-xs font-semibold tracking-wide text-slate-600 dark:text-slate-300 mb-2 uppercase">
             Peso (kg)
           </label>
           <input
@@ -80,12 +82,12 @@ export function IMCCalculator({ initialData, onCalculate }: IMCCalculatorProps) 
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
             placeholder="70"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+            className="input-text"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-xs font-semibold tracking-wide text-slate-600 dark:text-slate-300 mb-2 uppercase">
             Altura (cm)
           </label>
           <input
@@ -93,12 +95,12 @@ export function IMCCalculator({ initialData, onCalculate }: IMCCalculatorProps) 
             value={height}
             onChange={(e) => setHeight(e.target.value)}
             placeholder="175"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+            className="input-text"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-xs font-semibold tracking-wide text-slate-600 dark:text-slate-300 mb-2 uppercase">
             Edad (años)
           </label>
           <input
@@ -106,18 +108,18 @@ export function IMCCalculator({ initialData, onCalculate }: IMCCalculatorProps) 
             value={age}
             onChange={(e) => setAge(e.target.value)}
             placeholder="30"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+            className="input-text"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-xs font-semibold tracking-wide text-slate-600 dark:text-slate-300 mb-2 uppercase">
             Sexo
           </label>
           <select
             value={sex}
             onChange={(e) => setSex(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+            className="input-text"
           >
             <option value="male">Masculino</option>
             <option value="female">Femenino</option>
@@ -128,28 +130,26 @@ export function IMCCalculator({ initialData, onCalculate }: IMCCalculatorProps) 
       <button
         onClick={handleCalculate}
         disabled={loading}
-        className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-semibold py-3 rounded-lg transition-colors"
+        className="btn-primary w-full py-3"
       >
         {loading ? 'Calculando...' : 'Calcular'}
       </button>
 
       {results && (
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-6 space-y-4">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-gradient-to-br from-brand-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800 p-5 space-y-4">
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-white rounded-lg p-4 shadow-sm">
-              <p className="text-sm text-gray-600 mb-1">IMC</p>
-              <p className="text-3xl font-bold text-blue-600">{results.imc}</p>
-              <p className="text-xs text-gray-500 mt-1">{results.category}</p>
+            <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 shadow-sm">
+              <p className="text-xs font-semibold tracking-wide text-slate-600 dark:text-slate-400 mb-1 uppercase">IMC</p>
+              <p className="text-3xl font-bold text-brand-600 dark:text-brand-400">{results.imc}</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">{results.category}</p>
             </div>
-
-            <div className="bg-white rounded-lg p-4 shadow-sm">
-              <p className="text-sm text-gray-600 mb-1">TMB (kcal/día)</p>
-              <p className="text-3xl font-bold text-green-600">{results.tmb}</p>
+            <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 shadow-sm">
+              <p className="text-xs font-semibold tracking-wide text-slate-600 dark:text-slate-400 mb-1 uppercase">TMB (kcal/día)</p>
+              <p className="text-3xl font-bold text-green-600 dark:text-green-400">{results.tmb}</p>
             </div>
-
-            <div className="col-span-2 bg-white rounded-lg p-4 shadow-sm">
-              <p className="text-sm text-gray-600 mb-1">Calorías Diarias Recomendadas</p>
-              <p className="text-3xl font-bold text-orange-600">{results.dailyCalories} kcal</p>
+            <div className="col-span-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 shadow-sm">
+              <p className="text-xs font-semibold tracking-wide text-slate-600 dark:text-slate-400 mb-1 uppercase">Calorías Diarias Recomendadas</p>
+              <p className="text-3xl font-bold text-orange-600 dark:text-orange-400">{results.dailyCalories} kcal</p>
             </div>
           </div>
         </div>

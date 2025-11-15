@@ -76,6 +76,7 @@ export const api = {
   me: async () => {
     try { return await request('/api/auth/me'); } catch { return null; }
   },
+  upgradePlan: () => request('/api/billing/upgrade', { method: 'POST' }),
   getProfile: () => request('/api/perfiles/me'),
   updateProfile: (updates: ProfileUpdate) => request('/api/perfiles/me', {
     method: 'PUT',
@@ -85,7 +86,11 @@ export const api = {
     method: 'POST',
     body: JSON.stringify(metric),
   }),
-  getRoutines: (zona: string) => request(`/api/rutinas?zona=${encodeURIComponent(zona)}`),
+  getRoutines: (zona: string, intensidad?: 'ligera' | 'normal') => {
+    const qs = new URLSearchParams({ zona });
+    if (intensidad) qs.set('intensidad', intensidad);
+    return request(`/api/rutinas?${qs.toString()}`);
+  },
   getTodayRoutineProgress: () => request('/api/progreso/today'),
   markRoutine: (rutina_id: string) => request('/api/progreso', {
     method: 'POST',
@@ -104,6 +109,26 @@ export const api = {
     method: 'POST',
     body: JSON.stringify({ calorieGoal, injuryZone }),
   }),
+  generateRecipesWithRestrictions: (calorieGoal: number, injuryZone: string, restrictions: string[]) => request('/api/recetas', {
+    method: 'POST',
+    body: JSON.stringify({ calorieGoal, injuryZone, restrictions }),
+  }),
+  generateWeeklyMealPlan: (calorieGoal: number, injuryZone: string, restrictions: string[]) => request('/api/recetas/plan-semanal', {
+    method: 'POST',
+    body: JSON.stringify({ calorieGoal, injuryZone, restrictions }),
+  }),
+  getTodaySymptoms: () => request('/api/sintomas/today'),
+  saveTodaySymptoms: (data: { dolor: number; rigidez?: number; fatiga?: number; notas?: string }) => request('/api/sintomas/today', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  }),
+  getSymptomsHistory: (days = 30) => request(`/api/sintomas/history?days=${days}`),
+  getReportSummary: (days = 30) => request(`/api/report/summary?days=${days}`),
+  startAdaptiveProgram: (zona_lesion: string, semanas_total?: number) => request('/api/adaptativo/start', {
+    method: 'POST',
+    body: JSON.stringify({ zona_lesion, semanas_total }),
+  }),
+  getAdaptiveProgramState: () => request('/api/adaptativo/state'),
 };
 
-export type ApiUser = { id: string; email: string; nombre?: string };
+export type ApiUser = { id: string; email: string; nombre?: string; plan?: 'free' | 'premium' };

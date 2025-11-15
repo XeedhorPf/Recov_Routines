@@ -4,11 +4,14 @@ import { useProfile } from './hooks/useProfile';
 import { LoginForm } from './components/Auth/LoginForm';
 import { MainLayout } from './components/Layout/MainLayout';
 import { Dashboard } from './components/Dashboard/Dashboard';
+import { PremiumProgram } from './components/Premium/PremiumProgram';
+import { ProgressReport } from './components/Premium/ProgressReport';
 import { IMCCalculator } from './components/Calculator/IMCCalculator';
 import { RoutinesList } from './components/Routines/RoutinesList';
 import { RecipeGenerator } from './components/Nutrition/RecipeGenerator';
 import { WaterTracker } from './components/Water/WaterTracker';
 import { clearToken } from './lib/api';
+import { SymptomsDiary } from './components/Symptoms/SymptomsDiary';
 
 function App() {
   const { user, loading: authLoading } = useAuth();
@@ -61,9 +64,11 @@ function App() {
   const displayName = (() => {
     const fromProfile = [profile?.nombre, profile?.apellido].filter(Boolean).join(' ').trim();
     if (fromProfile) return fromProfile;
-    // Si el backend ya envía nombre en el token / me
-    // @ts-expect-error nombre puede existir en user
-    if ((user as any)?.nombre) return (user as any).nombre as string;
+  // Si el backend ya envía nombre en el token / me
+  // Extend AppUser type localmente para incluir nombre opcional sin usar any
+  type WithNombre = typeof user & { nombre?: string };
+  const u = user as WithNombre;
+  if (u?.nombre) return u.nombre;
     return 'Recuperador';
   })();
 
@@ -71,11 +76,15 @@ function App() {
     switch (currentSection) {
       case 'dashboard':
         return (
-          <Dashboard
-            userName={displayName}
-            injuryZone={injuryZone}
-            metrics={metrics ?? undefined}
-          />
+          <div className="space-y-6">
+            <Dashboard
+              userName={displayName}
+              injuryZone={injuryZone}
+              metrics={metrics ?? undefined}
+            />
+            <PremiumProgram injuryZone={injuryZone} userPlan={user?.plan} />
+            {user?.plan === 'premium' && <ProgressReport />}
+          </div>
         );
       case 'calculator':
         return (
@@ -123,6 +132,8 @@ function App() {
         );
       case 'water':
         return <WaterTracker />;
+      case 'symptoms':
+        return <SymptomsDiary />;
       default:
         return null;
     }
@@ -131,6 +142,7 @@ function App() {
   return (
     <MainLayout
       userName={displayName}
+      userPlan={user?.plan}
       currentSection={currentSection}
       onSectionChange={setCurrentSection}
       onLogout={handleLogout}

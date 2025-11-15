@@ -1,6 +1,8 @@
 Recov-Routines
 
-Aplicación de rehabilitación y seguimiento de métricas sobre stack: React + Vite + Tailwind (frontend) y Express + MySQL (backend). Supabase fue totalmente removido.
+Asistente de recuperación física con métricas, rutinas guiadas, hidratación y nutrición inteligente.
+
+Stack: React + Vite + Tailwind (frontend) y Express + MySQL (backend). Opcional: recetas generadas por IA (Gemini) si configuras la API key.
 
 ## Contenido
 1. Esquema MySQL (`mysql_schema.sql`)
@@ -13,32 +15,34 @@ Importa el archivo SQL en MySQL (XAMPP):
 mysql -u root -p < c:\Users\XEEDHOR\Downloads\Recov-Routines-main\mysql_schema.sql
 ```
 
-## Archivo `.env`
-Crear en la raíz:
+## Variables de entorno
+
+Usa el archivo `.env.example` como base:
 ```env
-PORT=3001
-DB_HOST=127.0.0.1
-DB_USER=root
-DB_PASSWORD=
-DB_NAME=recov_routines
-JWT_SECRET=tu-secreto-super-seguro
-CORS_ORIGIN=http://localhost:5173
+cp .env.example .env
 ```
+
+Frontend usa `VITE_API_URL` (por defecto http://localhost:3001). Si cambias el puerto del backend, actualízalo.
 
 ## Instalar Dependencias
 ```cmd
 npm install
 ```
-Si no se instalan las dependencias de backend (bloque `serverDependencies`), muévelas a `dependencies`.
 
-## Ejecutar
-Backend:
+## Ejecutar (desarrollo)
+- Backend con autoreload y frontend en paralelo (backend en puerto 3005):
+```cmd
+npm run dev:all
+```
+- O por separado:
+```cmd
+npm run server:dev
+npm run dev
+```
+
+Backend (modo producción local):
 ```cmd
 npm run server
-```
-Frontend:
-```cmd
-npm run dev
 ```
 
 ## Flujo Básico
@@ -61,33 +65,21 @@ npm run dev
 | /api/progreso/today | GET | Rutinas completadas hoy |
 | /api/progreso | POST | Marcar rutina completada |
 | /api/hidratacion/today | GET/POST/PUT | Gestión hidratación del día |
-| /api/recetas | POST | Recetas mock personalizadas |
+| /api/recetas | POST | Recetas (IA si GEMINI_API_KEY, si no, mock) |
 
-## Variables de entorno necesarias (.env)
-```env
-# Backend
-PORT=3001
-DB_HOST=127.0.0.1
-DB_USER=root
-DB_PASSWORD=
-DB_NAME=recov_routines
-JWT_SECRET=tu-secreto-super-seguro
-CORS_ORIGIN=http://localhost:5173
-
-# Frontend
-VITE_API_URL=http://localhost:3001
-```
+Documentación interactiva: abre http://localhost:3005/docs
 
 ## Seguridad
 - Autenticación con JWT (7 días)
+- Helmet, rate limiting y logs (morgan)
+- Validación de entrada con Zod en endpoints críticos
 - Acceso controlado por `usuario_id`
-- Sin RLS (reemplazado por lógica en backend)
 
 ## Mejoras Futuras
-- Validación de entrada (zod/joi)
 - Tests (Jest + Supertest)
-- Rate limiting, logs y manejo de errores centralizado
-- Refresh tokens y roles
+- Roles y permisos (admin/usuario)
+- PWA (offline y push)
+- Telemetría/analítica de producto
 
 ---
-Supabase eliminado: se pueden borrar carpetas antiguas `supabase/` si aún existen.
+Nota: existe una función Edge en `supabase/functions/generate-recipes` equivalente al endpoint `/api/recetas` por si prefieres desplegar esa ruta en Supabase con Gemini.

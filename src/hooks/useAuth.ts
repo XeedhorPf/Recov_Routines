@@ -5,6 +5,7 @@ export interface AppUser {
   id: string;
   email: string;
   nombre?: string;
+  plan?: 'free' | 'premium';
 }
 
 export function useAuth() {

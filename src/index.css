@@ -1,3 +1,72 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Base layer improvements */
+@layer base {
+	html { font-feature-settings: "cv02","cv03","cv04","cv11"; }
+	body { font-family: theme('fontFamily.sans'); }
+	::selection { background: theme('colors.brand.300'); color: #0a2540; }
+	/* Asegura contraste del texto dentro de inputs en todos los modos */
+	input[type="text"],
+	input[type="email"],
+	input[type="password"],
+	input[type="number"],
+	textarea {
+		@apply text-slate-900 dark:text-slate-100 caret-brand-600 dark:caret-brand-400 placeholder-slate-400 dark:placeholder-slate-500;
+	}
+	/* Forzar color correcto con autofill WebKit (evita texto blanco sobre fondo claro) */
+	input:-webkit-autofill,
+	input:-webkit-autofill:hover,
+	input:-webkit-autofill:focus,
+	textarea:-webkit-autofill {
+		-webkit-text-fill-color: #0f172a !important;
+		transition: background-color 5000s ease-in-out 0s;
+	}
+	.dark input:-webkit-autofill,
+	.dark input:-webkit-autofill:hover,
+	.dark input:-webkit-autofill:focus,
+	.dark textarea:-webkit-autofill {
+		-webkit-text-fill-color: #f1f5f9 !important;
+	}
+}
+
+/* Component layer additions */
+@layer components {
+	.card {
+		@apply bg-white dark:bg-slate-900/60 rounded-xl shadow-md ring-1 ring-slate-200/60 dark:ring-slate-700/50 p-6 transition-all duration-300;
+	}
+	.card-hover { @apply hover:shadow-lg hover:-translate-y-0.5; }
+	.btn-primary {
+		@apply inline-flex items-center justify-center gap-2 font-semibold rounded-lg px-4 py-2.5 text-white
+					 bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 active:scale-[0.98]
+					 shadow-lg shadow-[0_10px_20px_rgba(29,135,255,0.25)]
+					 focus:outline-none focus:ring-2 focus:ring-brand-400/70 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-900
+					 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200;
+	}
+	.btn-outline {
+		@apply inline-flex items-center justify-center gap-2 font-medium rounded-lg px-4 py-2.5 border
+					 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200
+					 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-brand-300/80 dark:hover:border-brand-700/60
+					 focus:outline-none focus:ring-2 focus:ring-brand-400/60 focus:ring-offset-1 focus:ring-offset-white dark:focus:ring-offset-slate-900
+					 transition-all duration-200;
+	}
+	.input-text {
+		@apply w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900/60
+					 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-brand-500 focus:border-transparent
+					 outline-none shadow-inset hover:border-slate-400 dark:hover:border-slate-500 transition-colors;
+	}
+	.badge {
+		@apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800
+					 dark:bg-brand-900/30 dark:text-brand-200 ring-1 ring-brand-200/60 dark:ring-brand-800/40;
+	}
+}
+
+/* Utilities layer additions */
+@layer utilities {
+	.glass {
+		@apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-white/40 dark:border-slate-700/40 shadow-md;
+	}
+	.progress-track { @apply h-3 rounded-full bg-slate-200 dark:bg-slate-800; }
+	.progress-fill { @apply h-3 rounded-full bg-gradient-to-r from-brand-500 to-brand-700; }
+}

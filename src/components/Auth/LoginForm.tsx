@@ -37,10 +37,10 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900 flex items-center justify-center p-4">
       <div className="w-full max-w-5xl grid md:grid-cols-2 gap-6 items-stretch">
         {/* Panel informativo */}
-        <div className="hidden md:flex relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white p-8 shadow-xl">
+        <div className="hidden md:flex relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-600 text-white p-8 shadow-2xl">
           <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,white,transparent_45%),radial-gradient(circle_at_80%_30%,white,transparent_35%)]" />
           <div className="relative z-10 flex flex-col justify-between">
             <div>
@@ -61,46 +61,46 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         </div>
 
         {/* Panel formulario */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+        <div className="glass rounded-2xl p-8">
           <div className="flex items-center gap-3 mb-6">
-            <div className="bg-blue-600 p-2.5 rounded-lg shadow-sm">
+            <div className="bg-gradient-to-br from-brand-600 to-brand-700 p-2.5 rounded-lg shadow-md">
               <LogIn className="text-white" size={22} />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-gray-900">{isSignUp ? 'Crear cuenta' : 'Iniciar sesión'}</h1>
-              <p className="text-sm text-gray-600">Bienvenido a tu asistente de recuperación</p>
+              <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">{isSignUp ? 'Crear cuenta' : 'Iniciar sesión'}</h1>
+              <p className="text-sm text-slate-600 dark:text-slate-300">Bienvenido a tu asistente de recuperación</p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {isSignUp && (
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-2">Nombre</label>
                 <input
                   type="text"
                   value={nombre}
                   onChange={(e) => setNombre(e.target.value)}
                   placeholder="Tu nombre"
                   required
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                  className="input-text"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Correo</label>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-2">Correo</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="tu@email.com"
                 required
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                className="input-text"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-2">Contraseña</label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -108,12 +108,12 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none pr-10"
+                  className="input-text pr-10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-500 hover:text-gray-700"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
                   aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -122,7 +122,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             </div>
 
             {error && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+              <div className="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-200 px-4 py-3 rounded-lg text-sm">
                 {error}
               </div>
             )}
@@ -130,7 +130,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-semibold py-2.5 rounded-lg transition-colors"
+              className="btn-primary w-full"
             >
               {loading ? 'Cargando...' : isSignUp ? 'Crear Cuenta' : 'Iniciar Sesión'}
             </button>
@@ -141,7 +141,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
                 setIsSignUp(!isSignUp);
                 setError('');
               }}
-              className="w-full text-blue-600 hover:text-blue-700 font-medium py-2"
+              className="w-full text-brand-700 hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200 font-medium py-2"
             >
               {isSignUp ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Crear una'}
             </button>

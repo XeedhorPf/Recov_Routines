@@ -1,4 +1,4 @@
-import { Activity, Heart, Zap, Flame, Droplet, Users } from 'lucide-react';
+import { Activity, Heart, Zap } from 'lucide-react';
 
 interface DashboardProps {
   userName: string;

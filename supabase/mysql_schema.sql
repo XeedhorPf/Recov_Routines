@@ -13,6 +13,7 @@ CREATE TABLE usuarios (
   nombre VARCHAR(100) NOT NULL,
   correo VARCHAR(255) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
+  plan ENUM('free','premium') DEFAULT 'free',
   creado_en DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -107,6 +108,47 @@ CREATE TABLE hidratacion_diaria (
   INDEX idx_hidratacion_usuario (usuario_id),
   CONSTRAINT fk_hidratacion_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id_usuario) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- Tabla: diario_sintomas (symptom diary)
+-- Registro diario de dolor, rigidez, fatiga y notas subjetivas
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS diario_sintomas (
+  id_sintoma INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  usuario_id INT UNSIGNED NOT NULL,
+  fecha DATE NOT NULL,
+  dolor TINYINT UNSIGNED NOT NULL CHECK (dolor BETWEEN 0 AND 10),
+  rigidez TINYINT UNSIGNED DEFAULT 0 CHECK (rigidez BETWEEN 0 AND 10),
+  fatiga TINYINT UNSIGNED DEFAULT 0 CHECK (fatiga BETWEEN 0 AND 10),
+  notas TEXT,
+  intensidad_sugerida ENUM('ligera','normal','evitar') DEFAULT 'normal',
+  creado_en DATETIME DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_sintomas (usuario_id, fecha),
+  INDEX idx_sintomas_usuario (usuario_id),
+  CONSTRAINT fk_sintomas_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id_usuario) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- Tabla: programa_adaptativo_usuario
+-- Estado del programa progresivo premium por usuario
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS programa_adaptativo_usuario (
+  id_programa INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  usuario_id INT UNSIGNED NOT NULL,
+  zona_lesion VARCHAR(100) NOT NULL,
+  semanas_total INT NOT NULL DEFAULT 8,
+  semana_actual INT NOT NULL DEFAULT 1,
+  nivel_dificultad INT NOT NULL DEFAULT 1, -- multiplicador de sets/reps
+  fecha_inicio DATE NOT NULL,
+  fecha_ultima_actualizacion DATE NOT NULL,
+  completado TINYINT(1) NOT NULL DEFAULT 0,
+  dias_consecutivos_exito INT NOT NULL DEFAULT 0,
+  UNIQUE KEY uniq_programa_usuario (usuario_id, zona_lesion),
+  INDEX idx_programa_usuario (usuario_id),
+  CONSTRAINT fk_programa_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id_usuario) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 
 -- ------------------------------------------------------------
 -- Datos iniciales de ejemplo para rutinas (similar a migración Supabase)

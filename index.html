@@ -1,12 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Project Plan Review</title>
+    <meta name="theme-color" content="#1d87ff" />
+    <meta name="description" content="Recov-Routines - Tu asistente para recuperación, métricas y rutinas" />
+  <meta property="og:title" content="Recov-Routines" />
+  <meta property="og:description" content="Asistente de recuperación: métricas, rutinas, hidratación y recetas inteligentes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/vite.svg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Recov-Routines" />
+  <meta name="twitter:description" content="Asistente de recuperación: métricas, rutinas, hidratación y recetas inteligentes." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Recov-Routines</title>
+    <script>
+      // Dark mode preference sync
+      (function() {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
-  <body>
+  <body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
